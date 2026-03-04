@@ -1,0 +1,325 @@
+:root {
+    /* Clinical Green Palette from Image */
+    --primary: #064e3b;
+    /* Dark Green Sidebar/Brand */
+    --primary-light: #065f46;
+    --accent: #10b981;
+    /* Emerald-500 for buttons/highlights */
+    --accent-light: #ecfdf5;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --background: #f9fafb;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #f3f4f6;
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Animations from previous refinement but kept for quality */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Login Split View (Green Theme) */
+.login-split {
+    display: flex;
+    min-height: 100vh;
+}
+
+.login-brand-panel {
+    flex: 1;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem;
+    position: relative;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+}
+
+.login-form-panel {
+    width: 550px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem;
+}
+
+.login-brand-panel h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.brand-feature-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 3rem;
+}
+
+.brand-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.brand-feature-list li i {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+/* Sidebar Styling (Green) */
+.sidebar-prof {  
+    background-color: var(--primary);
+    min-height: 100vh;
+    color: white;
+    padding: 1.5rem;
+    border-right: none;
+}
+
+.sidebar-prof .nav-section-title {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.sidebar-prof .nav-link {
+    color: rgba(255, 255, 255, 0.6);
+    padding: 0.875rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 0.25rem;
+    transition: var(--transition-standard);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9375rem;
+}
+
+.sidebar-prof .nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-prof .nav-link.active {
+    background-color: #065f46;
+    color: white;
+    box-shadow: none;
+}
+
+/* Page Components */
+.main-content-prof {
+    padding: 3rem;
+    background-color: var(--background);
+}
+
+.card-prof {
+    background: var(--card-bg);
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-tile {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-tile .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 1rem;
+}
+
+.stat-tile .value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Input Fields (Light Blue Background like in image) */
+.form-control-clinical {
+    background-color: #eff6ff;
+    border: none;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    transition: var(--transition-standard);
+}
+
+.form-control-clinical:focus {
+    background-color: #dbeafe;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Buttons */
+.btn-clinical,
+.btn-prof-primary {
+    background-color: var(--accent);
+    color: #064e3b;
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    transition: var(--transition-standard);
+}
+
+.btn-clinical:hover,
+.btn-prof-primary:hover {
+    background-color: #059669;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-prof {
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition-standard);
+}
+
+/* Utilities */
+.bg-emerald {
+    background-color: var(--accent) !important;
+    color: white !important;
+}
+
+.bg-clinical {
+    background-color: var(--primary) !important;
+    color: white !important;
+}
+
+.text-emerald {
+    color: var(--accent) !important;
+}
+
+.bg-light-primary {
+    background-color: #ecfdf5 !important;
+}
+
+/* Table Styling */
+.table-clinical,
+.table-prof {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-clinical thead th,
+.table-prof thead th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid #f8fafc;
+    background: #f8fafc;
+}
+
+.table-clinical tbody td,
+.table-prof tbody td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    transition: var(--transition-standard);
+}
+
+.table-prof tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.hover-lift {
+    transition: var(--transition-standard);
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-premium);
+}
+
+.btn-prof-secondary {
+    background-color: white;
+    color: var(--primary);
+    border: 1px solid #e2e8f0;
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    transition: var(--transition-standard);
+}
+
+.btn-prof-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.x-small {
+    font-size: 0.7rem;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+/* Mobile */
+@media (max-width: 992px) {
+    .login-brand-panel {
+        display: none;
+    }
+
+    .login-form-panel {
+        width: 100%;
+    }
+}
